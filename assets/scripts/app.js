@@ -48,6 +48,12 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("profile-setup-page")) {
     validateProfileForm();
   }
+
+  // Theme Toggle Functionality - moved inside DOMContentLoaded to prevent null errors
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", toggleTheme);
+  }
 });
 
 function setupAriaLiveRegions() {
@@ -59,12 +65,6 @@ function setupAriaLiveRegions() {
   liveRegion.className = "sr-only";
   document.body.appendChild(liveRegion);
 }
-
-// Theme Toggle Functionality
-const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = themeToggle.querySelector("i");
-
-themeToggle.addEventListener("click", toggleTheme);
 // --- Smarter Chatbot with Career Questions ---
 const chatbotKnowledge = {
   greetings: ["hello", "hi", "hey"],
